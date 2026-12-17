@@ -533,3 +533,16 @@ section[id] { scroll-margin-top: 72px; }
   .garment__body, .garment__info, .garment__frame img { transition-duration: .01s !important; }
 }
 .book-form .field:nth-child(4), .book-form .field:nth-child(6) { grid-column: 1 / -1; }
+
+/* на широких экранах подпись уходит влево, чтобы не наезжать на пуговицы */
+@media (min-aspect-ratio: 5/4) {
+  .ld-mark {
+    left: clamp(24px, 6vw, 96px);
+    transform: none;
+    align-items: flex-start;
+    text-align: left;
+    animation-name: markInSide;
+  }
+  .loader.is-jacket .ld-mark { transform: translateY(10px); }
+}
+@keyframes markInSide { from { opacity: 0; transform: translateY(14px); } }
